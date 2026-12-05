@@ -1,0 +1,21 @@
+SarkariDhaga — सुधार पैक 1.1.0
+
+इस पैक में किए गए बदलाव:
+1. Scheduled पोस्ट publish होने पर preference-matched in-app notifications बनती हैं।
+2. Admin-added RSS/Atom URL fetch करने से पहले public IP/hostname validation होती है।
+3. HTTP redirects पर भी destination validation होती है।
+4. Session की server-side expiry जोड़ी गई है (डिफॉल्ट 30 दिन; SD_SESSION_TTL से बदली जा सकती है)।
+5. पहले से प्रकाशित/verified/scheduled पोस्ट में वास्तविक बदलाव होने पर पुरानी verification हटती है और पोस्ट review queue में जाती है।
+6. Post edit history में changed fields के old और new values दोनों रखे जाते हैं।
+7. Android Studio WebView wrapper project और Hindi build guide जोड़ी गई है।
+
+परीक्षण:
+- Python compileall सफल।
+- मौजूदा automated test suite: 53/53 पास।
+
+महत्वपूर्ण सीमाएँ:
+- यह APK wrapper है, standalone offline Android conversion नहीं। Python backend को अलग HTTPS server पर चलाना होगा।
+- Android APK इस वातावरण में build/sign नहीं किया गया; Android Studio में server URL सेट करके build करना होगा।
+- Session expiry absolute lifetime है; idle-timeout और session cleanup job अभी अलग से लागू करने होंगे।
+- SSRF सुरक्षा public IP validation और redirect checks देती है; अत्यधिक संवेदनशील production deployment में outbound network egress firewall भी लगाएँ।
+- Production launch से पहले real hosting, Android device, backup restore और security penetration tests आवश्यक हैं।
